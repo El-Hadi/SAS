@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_import_macro",
+  "source_file": "test_import_base_total.sas",
+  "source_blob_sha": "301e84da951de5babd50e88f1ce418ca51403b5e",
+  "source_commit": "3796e5080f2e96bafb9aa2fd74d6eca548e9376b",
+  "notes": "The repo's only script defines %import(chemin), which builds a fileref from a macro-variable path and %includes whatever lands there (a dynamic-include pattern). Adapted to run standalone: the 'x \"cd &chemin\"' OS shell-out is dropped (disabled in Jenner's sandbox), the '*.sas' wildcard is resolved to one literal filename (FILENAME does not glob), a small self-generated 'CleanWeb extraction'-style dataset stands in for the file it would pull in, and the fileref-assignment step is split into its own macro call from the %include call. That split was required: %include immediately after filename in the SAME macro invocation, with only a %let/%put between them, hits a Jenner bug (the fileref existence check runs before the filename statement's effect lands) - filed as a regression test upstream in set/, not shipped here. This bundle exercises the mechanism the original macro exists for."
+}
