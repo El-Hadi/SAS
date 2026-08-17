@@ -1,0 +1,8 @@
+                                CleanWeb extraction sample, loaded via the import macro
+
+  site  visites
+site_a      120
+site_b       87
+site_c       45
+site_d      203
+
